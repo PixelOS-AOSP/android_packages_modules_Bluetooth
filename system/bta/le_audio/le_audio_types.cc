@@ -46,7 +46,6 @@
 #include "hardware/bt_le_audio.h"
 #include "internal_include/bt_trace.h"
 #include "le_audio_utils.h"
-#include "osi/include/properties.h"
 #include "stack/include/bt_types.h"
 
 namespace bluetooth::le_audio {
