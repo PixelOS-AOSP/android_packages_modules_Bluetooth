@@ -3070,8 +3070,8 @@ void bta_av_open_at_inc(tBTA_AV_SCB* p_scb, tBTA_AV_DATA* p_data) {
 // Default A2DP MTK offload coex opcode
 constexpr uint8_t kA2dpCoexOpcodeDefault = 0xA0;
 static uint8_t bta_av_get_coex_opcode(void) {
-  return osi_property_get_int32("persist.bluetooth.a2dp_offload.coex_opcode",
-            kA2dpCoexOpcodeDefault);
+  return bluetooth::os::GetSystemPropertyUint32("persist.bluetooth.a2dp_offload.coex_opcode",
+                                                kA2dpCoexOpcodeDefault);
 }
 
 static void offload_vendor_callback(tBTM_VSC_CMPL* param) {
@@ -3143,7 +3143,8 @@ static void offload_vendor_callback(tBTM_VSC_CMPL* param) {
 
 // Number of ACL buffers reserved for A2DP offload coex
 static uint8_t bta_av_get_coex_buffer_count(void) {
-  return osi_property_get_int32("persist.bluetooth.a2dp_offload.coex_buf_count", 0);
+  return bluetooth::os::GetSystemPropertyUint32("persist.bluetooth.a2dp_offload.coex_buf_count",
+                                                0);
 }
 
 static void bta_av_vendor_offload_start(tBTA_AV_SCB* p_scb, tBT_A2DP_OFFLOAD* offload_start) {
